@@ -3,4 +3,5 @@ name = "starui-launcher"
 version = "0.1.0"
 edition = "2024"
 
-[dependencies]
+[dependencies]  
+pickui = { git = "https://github.com/norder-lab/pickui.git" }  
