@@ -36,7 +36,7 @@ fn main() -> std::io::Result<()> {
                 &commands[index].alt_cmd
             };
 
-            Command::new(&cmd[0]) .args(&cmd[1..]) .status()?;
+            Command::new(&cmd[0]).args(&cmd[1..]).status()?;
         }
         MenuOutcome::Command(_) => {},
         MenuOutcome::Cancelled => {},
