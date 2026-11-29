@@ -15,11 +15,9 @@ fn main() -> std::io::Result<()> {
     let content = fs::read_to_string("./data/commands.json")?;
     let commands: Vec<Cmd> = serde_json::from_str(&content)?;
 
-    let name_list: Vec<String> = commands.iter().map(|c| c.name.clone()).collect();
-
     let options = MenuOptions {
         title: "Select a Command".to_string(),
-        items: name_list,
+        items: commands.iter().map(|c| c.name.clone()).collect();,
         enable_command_mode: false,
     };
 
