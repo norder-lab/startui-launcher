@@ -7,6 +7,7 @@ use std::fs;
 struct Cmd {
     name: String,
     cmd: Vec<String>,
+    alt_cmd: Vec<String>,
 }
 
 fn main() -> std::io::Result<()> {
@@ -28,10 +29,14 @@ fn main() -> std::io::Result<()> {
                 SelectKey::LowerO => false,
                 SelectKey::UpperO => true,
             };
-            let cmd = &commands[index].cmd;
-            let output = Command::new(&cmd[0])
-                .args(&cmd[1..])
-                .status()?;
+
+            let cmd = if is_alt {
+                &commands[index].cmd
+            } else {
+                &commands[index].alt_cmd
+            };
+
+            Command::new(&cmd[0]) .args(&cmd[1..]) .status()?;
         }
         MenuOutcome::Command(_) => {},
         MenuOutcome::Cancelled => {},

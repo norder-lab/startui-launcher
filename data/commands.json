@@ -1,10 +1,12 @@
 [
     {
         "name": "aを表示",
-        "cmd": ["echo", "a"]
+        "cmd": ["echo", "a"],
+        "alt_cmd": ["echo", "a"]
     },
     {
         "name": "bを表示",
-        "cmd": ["echo", "b"]
+        "cmd": ["echo", "b"],
+        "alt_cmd": ["echo", "b"]
     }
 ]
