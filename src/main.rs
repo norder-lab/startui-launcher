@@ -1,29 +1,20 @@
 use pickui::{MenuOptions, MenuOutcome, SelectKey};
 use std::process::Command;
+use serde::Deserialize;
+use std::fs;
+
+#[derive(Deserialize)]
+struct Cmd {
+    name: String,
+    cmd: Vec<String>,
+}
 
 fn main() -> std::io::Result<()> {
 
-    hello_test();
+    let content = fs::read_to_string("./data/commands.json")?;
+    let commands: Vec<Cmd> = serde_json::from_str(&content)?;
 
-    let mut name_list: Vec<String> = Vec::new();
-    let mut command_list: Vec<Vec<&str>> = Vec::new();
-
-    // TODO: コマンドをjsonlから読み込み
-    // TODO: dataディレクトリ追加
-
-    // TEST: 名前リストにデータを追加
-    name_list = vec![
-        "print a".to_string(),
-        "print b".to_string(),
-        "print c".to_string(),
-    ];
-
-    // TEST: コマンドリストにデータを追加
-    command_list = vec![
-        vec!["echo", "a"],
-        vec!["echo", "b"],
-        vec!["echo", "c"],
-    ];
+    let name_list: Vec<String> = commands.iter().map(|c| c.name.clone()).collect();
 
     let options = MenuOptions {
         title: "Select a Command".to_string(),
@@ -37,8 +28,9 @@ fn main() -> std::io::Result<()> {
                 SelectKey::LowerO => false,
                 SelectKey::UpperO => true,
             };
-            let output = Command::new(command_list[index][0])
-                .args(&command_list[index][1..])
+            let cmd = &commands[index].cmd;
+            let output = Command::new(&cmd[0])
+                .args(&cmd[1..])
                 .status()?;
         }
         MenuOutcome::Command(_) => {},
@@ -46,8 +38,4 @@ fn main() -> std::io::Result<()> {
     }
 
     Ok(())
-}
-
-fn hello_test() {
-    println!("hello");
 }

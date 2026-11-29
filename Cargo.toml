@@ -5,3 +5,6 @@ edition = "2024"
 
 [dependencies]  
 pickui = { git = "https://github.com/norder-lab/pickui.git" }  
+
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
