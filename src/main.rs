@@ -12,9 +12,16 @@ struct Cmd {
 }
 
 fn main() -> std::io::Result<()> {
+    // 実行中の .exe の場所を取得して、その親フォルダにある data/commands.json を指す
+    let exe_path = std::env::current_exe()?;
+    let data_path = exe_path
+        .parent()
+        .unwrap()
+        .join("data")
+        .join("commands.json");
 
     // jsonから読み込み
-    let content = fs::read_to_string("./data/commands.json")?;
+    let content = fs::read_to_string(data_path)?;
     let commands: Vec<Cmd> = serde_json::from_str(&content)?;
 
     // pickui用のoption構造体を作成
