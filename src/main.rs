@@ -43,9 +43,9 @@ fn main() -> std::io::Result<()> {
 
             // 実行するコマンドを格納
             let cmd = if is_alt {
-                &commands[index].cmd
-            } else {
                 &commands[index].alt_cmd
+            } else {
+                &commands[index].cmd
             };
 
             // コマンドを実行
