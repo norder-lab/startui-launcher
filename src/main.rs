@@ -28,7 +28,7 @@ fn main() -> std::io::Result<()> {
     let options = MenuOptions {
         title: "Select a Command".to_string(), // タイトル
         items: commands.iter().map(|c| c.name.clone()).collect(), // リスト
-        enable_command_mode: false, // command modeはオフ
+        enable_command_mode: true, // command modeはオフ
     };
 
     // pickuiメニュー実行
@@ -52,7 +52,10 @@ fn main() -> std::io::Result<()> {
             Command::new(&cmd[0]).args(&cmd[1..]).status()?;
         }
 
-        MenuOutcome::Command(_) => {}, // commandモードはオフなのでなにもしない
+        MenuOutcome::Command(cmd) => {
+            // コマンドを実行
+            Command::new(&cmd[0]).args(&cmd[1..]).status()?;
+        },
         MenuOutcome::Cancelled => {}, // キャンセルされた場合何もしない
     }
 
