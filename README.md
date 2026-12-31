@@ -115,7 +115,7 @@ cargo build --release
 | `o` | `SelectKey::LowerO` | 選択中エントリの `cmd` を実行します. |  
 | `O` | `SelectKey::UpperO` | 選択中エントリの `alt_cmd` を実行します. |  
 | `q` | `MenuOutcome::Cancelled`| コマンドを実行せず, そのまま正常終了します. |  
-| `q` | `MenuOutcome::Command`| 入力されたコマンドをそのまま実行します. |  
+| `:` | `MenuOutcome::Command`| 入力されたコマンドをそのまま実行します. |  
 
 コマンドを選択すると対象プロセスが起動され, そのプロセスが終了するまで待機した後に `starui-launcher` も終了します.  
 
